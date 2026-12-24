@@ -10,7 +10,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # branch has been dormant since February 2025. All development happens on the
 # develop branch, so we track that, pinned to an exact commit for reproducible
 # builds. Renovate bumps the digest.
-ARG SPOTWEB_VERSION="25b714e94a9e17625814ac99d02b41c36ae60337"
+ARG SPOTWEB_VERSION="5ce065005e9e46b7bd87a5226eb240be8679a02c"
 RUN \
     apk add --no-cache \
         nginx=1.30.9-r0 \
