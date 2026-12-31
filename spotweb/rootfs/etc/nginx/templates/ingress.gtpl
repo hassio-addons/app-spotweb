@@ -3,6 +3,9 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     allow   172.30.32.2;
     deny    all;
 
@@ -20,7 +23,7 @@ server {
         # the Home Assistant host instead of the ingress entry point.
         fastcgi_param HTTP_HOST $http_x_forwarded_host if_not_empty;
         fastcgi_param HTTP_X_FORWARDED_PROTO $http_x_forwarded_proto if_not_empty;
-        fastcgi_param HTTP_X_FORWARDED_URI $http_x_ingress_path if_not_empty;
+        fastcgi_param HTTP_X_FORWARDED_URI $ingress_prefix if_not_empty;
 
         include /etc/nginx/includes/fastcgi_params.conf;
     }
