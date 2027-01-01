@@ -18,7 +18,7 @@ readonly PASSWORD_STAMP="/data/.admin-password"
 # ==============================================================================
 set_admin_password() {
     if ! SPOTWEB_ADMIN_PASSWORD="${1}" \
-        php84 /usr/share/spotweb/set-admin-password.php;
+        php84 /usr/share/spotweb/set-admin-password.php
     then
         bashio::exit.nok "Setting the password of the admin account failed!"
     fi
@@ -42,7 +42,7 @@ ln -s /data/cache "${SPOTWEB_DIR}/cache"
 # Spotweb writes this from its installation wizard. This app configures
 # Spotweb itself, so the file is generated here and the wizard stays closed.
 bashio::log.debug "Writing database settings..."
-cat > "${SPOTWEB_DIR}/dbsettings.inc.php" <<EOT
+cat > "${SPOTWEB_DIR}/dbsettings.inc.php" << EOT
 <?php
 
 \$dbsettings['engine'] = 'pdo_sqlite';
@@ -122,13 +122,13 @@ if bashio::var.true "${fresh_install}"; then
 fi
 
 if bashio::var.has_value "${admin_password}" \
-    && bashio::config.has_value 'admin_password';
+    && bashio::config.has_value 'admin_password'
 then
     # Applying this on every start would undo a password changed from within
     # Spotweb itself, so it is only applied when the configured value differs
     # from the one applied last. Only a hash of it is stored.
     password_hash=$(printf '%s' "${admin_password}" | sha256sum | cut -d ' ' -f 1)
-    if [[ "$(cat "${PASSWORD_STAMP}" 2>/dev/null)" != "${password_hash}" ]]; then
+    if [[ "$(cat "${PASSWORD_STAMP}" 2> /dev/null)" != "${password_hash}" ]]; then
         if bashio::var.false "${fresh_install}"; then
             bashio::log.info "Setting the password of the admin account..."
             set_admin_password "${admin_password}"
